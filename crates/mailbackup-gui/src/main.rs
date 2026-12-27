@@ -549,8 +549,7 @@ fn build_tray(app: &tauri::App) -> tauri::Result<()> {
     let quit = MenuItemBuilder::with_id("quit", "Quit MailBackup").build(app)?;
     let menu = MenuBuilder::new(app).items(&[&show, &sync]).separator().item(&quit).build()?;
     TrayIconBuilder::with_id("main")
-        .icon(tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png"))?)
-        .icon_as_template(true)
+        .icon_templated(tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png"))?)
         .menu(&menu)
         // Left click opens the window; the menu is on right click
         .show_menu_on_left_click(false)
