@@ -1,0 +1,13 @@
+# cargo-audit configuration (read by `cargo audit`, including the CI audit job)
+
+[advisories]
+# Every entry here needs a reason and a condition for removing it.
+ignore = [
+    # RUSTSEC-2026-0724 (2026-12-26): zbus < 6.9.0 stops reading a D-Bus
+    # connection after a message with an unknown header field (local denial of
+    # service, CVSS 5.5). We get zbus 5.x through keyring 4 (Linux Secret
+    # Service password storage) and tauri-plugin-single-instance; neither has a
+    # stable release on zbus 6 yet (keyring 5 is in alpha, the plugin's 3.0
+    # alpha is still on zbus ^5.9). Remove once both allow zbus >= 6.9.0.
+    "RUSTSEC-2026-0724",
+]
